@@ -28,9 +28,10 @@ jobs:
           keyAlias=simplelive
           KPEOF
 
-      - name: Pin auto_orientation_v2 to avoid 2.4.7 Gradle kotlin() bug
+      - name: Pin plugins for AGP 8.9.1 compatibility
         run: |
           sed -i 's/auto_orientation_v2: \^2\.3\.6/auto_orientation_v2: 2.4.5/' simple_live_app/pubspec.yaml
+          sed -i 's/dynamic_color: \^1\.8\.1/dynamic_color: 1.8.1/' simple_live_app/pubspec.yaml
 
       - uses: subosito/flutter-action@v2
         with:
